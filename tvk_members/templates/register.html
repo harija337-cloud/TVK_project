@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,
+    inital-scale=1.0">
+    <title> Join TVK Family </title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>    
+<body>
+<header>
+    <div class="logo">TVK Family</div>
+
+    <nav>
+        <a href="{% url 'home' %}">HOME</a>
+        
+    </nav>
+</header>    
+<main  class="home-page">
+    <div class="register-card">
+        <h2>Join TVK Family</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label> Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+            <label>phone Number</label>
+            <input type="text" name="phone" placeholder="Enter your phone number" required>
+            <label>email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+            <label>district</label>
+            <input type="text" name="district" placeholder="Enter your district" required>
+            <label>location</label>
+            <input type="text" name="location" placeholder="Enter your location" required>
+
+            <button type="submit" class="btn-red">JOIN NOW</button>
+        </form>
+       
+        <a href="{% url 'home' %}" class="back-link"> Back to Home</a>
+    </div>
+</main>
+<footer>
+    &copy; 2026 TVK Family/ All Rights Reserved
+</footer>
+</body>
+</html>
